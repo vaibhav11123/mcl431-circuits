@@ -1,0 +1,36 @@
+{
+ "date": "2026-12-18",
+ "commit": "39e9b374c5efe13a30f704b1f28c5355380e2a74",
+ "python": "3.11.18",
+ "suite300": {
+  "n": 300,
+  "accept_n": 220,
+  "reject_n": 80,
+  "accepted_error_rate": 0.0,
+  "reject_invalid_rate": 1.0,
+  "reject_valid_rate": 0.0,
+  "unsupported_n": 0,
+  "fingerprint": "c502bcc32db7a8803669a257821679e0a4033a36414eb6fee3a0a2226d4ec5bf"
+ },
+ "suiteLlm": {
+  "n": 12,
+  "compiler_match_rate": 1.0,
+  "naive_match_rate": 0.3333333333333333,
+  "compiler_reject_invalid_rate": 1.0,
+  "naive_accept_invalid_rate": 1.0,
+  "paid_api_calls": 0
+ },
+ "sequencebenchV0": {
+  "n": 30,
+  "accepted_error_rate": 0.0,
+  "reject_invalid_rate": 1.0,
+  "reject_valid_rate": 0.0,
+  "p50_ms": 26.07
+ },
+ "commands": [
+  "python -m circuit bench --suite 300",
+  "python -m circuit bench --suite llm",
+  "python -m circuit bench benchmarks/sequencebench"
+ ],
+ "note": "Offline, no API key, no model calls. Cases are generated in-memory from circuit/bench300.py, so the fingerprint identifies the suite."
+}
