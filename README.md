@@ -69,10 +69,24 @@ Optional MCP: `python -m circuit.mcp_server` (stdio) or `--http`. Plugin zip: `p
 
 ## Benchmarks (offline, no API key)
 
+Measured 18 December 2026 on `main`, Python 3.11, no network and no model calls:
+
+| Suite | Cases | Illegal specs accepted | Illegal specs rejected | Legal specs rejected |
+| --- | --- | --- | --- | --- |
+| `--suite 300` | 300 (220 legal, 80 illegal) | **0** | 80 of 80 | 0 |
+| `--suite llm` | 12 model-output fixtures | **0** | 100% of the invalid | 0 |
+| `benchmarks/sequencebench` | 30 | **0** | 100% of the invalid | 0 |
+
 ```bash
 python -m circuit bench --suite 300   # 220 legal / 80 illegal
 python -m circuit bench --suite llm   # fixtures only
 ```
+
+The suite is generated in memory by `circuit/bench300.py`, so the fingerprint `c502bcc3…` identifies the exact 300 cases that produced the number.
+
+On the model-output fixtures the comparison is the point: a wrapper that treats any parseable YAML as a circuit accepts **every** invalid output (12 of 12 bad specs shipped) and matches the right decision on 4 of 12. The compiler matches 12 of 12, accepts none of the invalid, and rejects none of the legal.
+
+Results file: [`benchmarks/sequencebench/results-2026-12-18.json`](benchmarks/sequencebench/results-2026-12-18.json).
 
 ## Packs
 
